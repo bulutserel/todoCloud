@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# todoCloud
 
-## Getting Started
+A lightweight, local-first todo app. Fast, minimal, and distraction-free — your data stays in the browser.
 
-First, run the development server:
+**Version 1** has no backend, no accounts, and no cloud sync.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- Create, edit, delete, and complete todos
+- Optional description, deadline, reminder, and priority
+- Productivity dashboard: Today, Upcoming, Overdue, Completed
+- Monthly calendar view by deadline
+- Instant search (title & description) with status and priority filters
+- Overdue visual indicators
+- Browser notifications while the app is open (with in-app toast fallback)
+- Chrome extension popup for quick access
+- Fully offline after first load (IndexedDB via Dexie)
+
+## Tech stack
+
+| Layer | Choice |
+| ----- | ------ |
+| Framework | Next.js (App Router) + React |
+| Language | TypeScript |
+| Styling | Tailwind CSS + design tokens |
+| Storage | IndexedDB via Dexie.js |
+| Notifications | Browser Notification API |
+| Deploy target | Vercel + GitHub |
+
+## Architecture
+
+```text
+UI → feature hooks → TodoRepository → Dexie → IndexedDB
+                 ↘ ReminderService (timers; no UI timers)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Product docs: [`docs/`](docs/). Design tokens & agent rules: [`cursor/`](cursor/).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How to run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Purpose |
+| ------- | ------- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve production build |
+| `npm run lint` | ESLint |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Chrome extension
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cd extension
+npm install
+npm run build
+```
 
-## Deploy on Vercel
+Load `extension/dist` as an unpacked extension in Chrome (`chrome://extensions` → Developer mode). See [`extension/README.md`](extension/README.md).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Status
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Shipped:** Phase 1 MVP (CRUD, deadline/reminder/priority, in-tab notifications), productivity dashboard, search + filters, monthly calendar, Chrome extension, shared domain package.
+
+**Possible next:** Dark mode, settings, statistics. Backend / auth / cloud sync only if product rules are updated first.
+
+## License
+
+Private project — all rights reserved unless otherwise stated.
